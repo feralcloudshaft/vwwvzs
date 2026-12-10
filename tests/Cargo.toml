@@ -1,0 +1,154 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "tickertape-tests"
+description = "Integration, cross-process and crash tests for tickertape"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[dependencies]
+tickertape = { workspace = true, features = ["fault-injection"] }
+
+[dev-dependencies]
+# Differential tests of the readers, and generated journals for the damaged-commit-word property test (already a
+# dev-dependency of tickertape).
+proptest = "1"
+tempfile = "3"
+# Parses tests/compat/fixtures/manifest.json (already in the lockfile through tickertape-cli).
+serde_json = "1"
+# fork(2) for the reader-beacon tests of forked children (already in the lockfile through tickertape).
+libc = "0.2"
+
+[[test]]
+name = "recovery"
+path = "recovery.rs"
+
+[[test]]
+name = "marker_position"
+path = "marker_position.rs"
+
+[[test]]
+name = "batch"
+path = "batch.rs"
+
+[[test]]
+name = "wakeups"
+path = "wakeups.rs"
+
+[[test]]
+name = "spare_segment"
+path = "spare_segment.rs"
+
+[[test]]
+name = "lock"
+path = "lock.rs"
+
+[[test]]
+name = "cross_process"
+path = "cross_process.rs"
+
+[[test]]
+name = "kill_loop"
+path = "kill_loop.rs"
+
+[[test]]
+name = "disk_full"
+path = "disk_full.rs"
+
+[[test]]
+name = "checkpoint"
+path = "checkpoint.rs"
+
+[[test]]
+name = "slow_reader"
+path = "slow_reader.rs"
+
+[[test]]
+name = "durable_only"
+path = "durable_only.rs"
+
+[[test]]
+name = "mapped_reader"
+path = "mapped_reader.rs"
+
+[[test]]
+name = "mapped_bound"
+path = "mapped_bound.rs"
+
+[lints]
+workspace = true
+
+[[test]]
+name = "retention"
+path = "retention.rs"
+
+[[test]]
+name = "retention_at_scale"
+path = "retention_at_scale.rs"
+
+[[test]]
+name = "retention_recovery_race"
+path = "retention_recovery_race.rs"
+
+[[test]]
+name = "status"
+path = "status.rs"
+
+[[test]]
+name = "beacon_races"
+path = "beacon_races.rs"
+
+[[test]]
+name = "reader_retention_stress"
+path = "reader_retention_stress.rs"
+
+[[test]]
+name = "compat"
+path = "compat.rs"
+
+[[test]]
+name = "soak"
+path = "soak.rs"
+
+[[test]]
+name = "committed_tail"
+path = "committed_tail.rs"
+
+[[test]]
+name = "background_checkpoint"
+path = "background_checkpoint.rs"
+
+[[test]]
+name = "open_segments"
+path = "open_segments.rs"
+
+[[test]]
+name = "allocation"
+path = "allocation.rs"
+
+[[test]]
+name = "record_age"
+path = "record_age.rs"
+
+[[test]]
+name = "writer_latency"
+path = "writer_latency.rs"
+
+[[test]]
+name = "segment_release"
+path = "segment_release.rs"
+
+[[test]]
+name = "seek"
+path = "seek.rs"
+
+[[test]]
+name = "seek_index"
+path = "seek_index.rs"
+
+[[test]]
+name = "empty_slot"
+path = "empty_slot.rs"

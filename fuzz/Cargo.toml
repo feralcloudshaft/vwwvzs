@@ -1,0 +1,50 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "tickertape-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+crc32c = "0.6"
+libfuzzer-sys = "0.4"
+tempfile = "3"
+tickertape = { path = "../crates/tickertape" }
+
+[workspace]
+
+[[bin]]
+name = "parse_segment"
+path = "fuzz_targets/parse_segment.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_record"
+path = "fuzz_targets/decode_record.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "recover_dir"
+path = "fuzz_targets/recover_dir.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_seek_index"
+path = "fuzz_targets/decode_seek_index.rs"
+test = false
+doc = false
+bench = false
+
+[lints.rust]
+# `cargo fuzz` builds with `--cfg fuzzing`, which enables test hooks in tickertape.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(fuzzing)"] }

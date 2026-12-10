@@ -1,0 +1,47 @@
+# cargo-deny configuration: https://embarkstudios.github.io/cargo-deny/
+
+[graph]
+all-features = true
+
+[advisories]
+# RustSec advisories: vulnerabilities and unmaintained crates fail the check; yanked crates too.
+yanked = "deny"
+ignore = [
+    # chrono was declared unmaintained (informational, not a vulnerability). It reaches tickertape-cli only through
+    # parquet, whose newest release (60.1.0, checked 2026-11-19) still requires it, so there is no upgrade to make.
+    # The library crate does not depend on it. Remove this entry when parquet drops or replaces chrono.
+    { id = "RUSTSEC-2026-0543", reason = "transitive through parquet in the CLI only; no parquet release without chrono" },
+]
+
+[licenses]
+# Permissive licences compatible with MIT OR Apache-2.0 distribution.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    # Public-domain equivalent; enum-iterator (required by iceoryx2, in integrations/iceoryx2) uses it.
+    "0BSD",
+]
+confidence-threshold = 0.9
+# The list covers future dependencies too; don't warn about entries no current crate uses.
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# Parquet -> ahash -> const-random requires tiny-keccak. Keep CC0 scoped to this crate.
+[[licenses.exceptions]]
+name = "tiny-keccak"
+version = "=2.0.2"
+allow = ["CC0-1.0"]

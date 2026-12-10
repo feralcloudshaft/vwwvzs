@@ -1,0 +1,47 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+.mcp.json
+
+# Local AI-agent tooling: kept in the agent kit inside .git, never committed
+AGENTS.md
+CLAUDE.md
+.agents/
+.claude/
+docs/status.md
+docs/playbooks/delegate-work.md
+docs/launch/
+
+# Rust
+target/
+
+# Fuzzing: working corpus and crash artifacts stay local; seeds are committed
+fuzz/target/
+fuzz/corpus/
+fuzz/artifacts/
+fuzz/coverage/
+
+# Local journals and benchmark output
+*.ttseg
+/journals/
+/bench-results/
+
+# Python (DuckDB checks, examples)
+__pycache__/
+.venv/
+
+# Local documentation research
+.firecrawl/
+
+# C examples built in place (examples/c/Makefile)
+/examples/c/writer
+/examples/c/reader
+/examples/c/example
